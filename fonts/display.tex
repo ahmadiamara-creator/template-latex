@@ -1,0 +1,209 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Exercises Template
+% Version 4.1 (19/12/2026)
+% Edited : 31/12/2026
+%
+% Author: Hassan Amara 
+% assistance: Codex
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	Colors
+%----------------------------------------------------------------------------------------
+
+\definecolor{PrussianBlue}{HTML}{003366} %rgb(0,51,102)
+\definecolor{SherpaBlue}{HTML}{004C4C} % rgb(0,75,75)
+\definecolor{DeepIndigo}{HTML}{454580} % rgb(69,69,128)
+\definecolor{BurntOrange}{HTML}{A64B00} % rgb(166,75,0)
+\definecolor{Seance}{HTML}{6C2A6A} %rgb(108,42,106)
+\definecolor{SteelBlue}{HTML}{386A8A} % rgb(56,106,138)
+\definecolor{OliveGreen}{HTML}{596B32} % rgb(89,107,50)
+\definecolor{Eclipse}{HTML}{3B3B3B} %rgb(59,59,59)
+\definecolor{Zambezi}{HTML}{5C5C5C} %rgb(92,92,92)
+\definecolor{Nobel}{HTML}{9C9C9C} %rgb(156,156,156)
+\definecolor{MardiGras}{HTML}{230E22} %rgb(35,14,34)
+\definecolor{Swamp}{HTML}{0F1E1E} %rgb(15,30,30)
+\definecolor{DarkSlateGrey}{HTML}{364A4C} %rgb(54,74,76)
+\definecolor{Lipstick}{HTML}{A61B46} %rgb(166,27,70)
+\definecolor{BlueLagoon}{HTML}{005F6F} % rgb(0,95,111)
+\definecolor{RegalBlue}{HTML}{203f58} %rgb(32,63,88)
+\definecolor{BlueGreen}{HTML}{146d5e} % rgb(8,143,143)
+
+\pagecolor{white} %background color
+
+%----------------------------------------------------------------------------------------
+%	Fonts
+%----------------------------------------------------------------------------------------
+
+\newfontfamily\lora[Scale=1.0, Path=fonts/Lora/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold, 
+					ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]{Lora}
+\newfontfamily\llora[Scale=1.1, Path=fonts/Lora/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold, 
+					ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]{Lora}
+\newfontfamily\stencil[Scale=1.0, Path=fonts/StardosStencil/, Extension=.ttf,
+					UprightFont=*-Regular, BoldFont=*-Bold]{StardosStencil}
+
+%----------------------------------------------------------------------------------------
+%	Spaces commands 
+%----------------------------------------------------------------------------------------
+
+\parindent 0pt
+
+\NewDocumentTextCommand{\vs}{s O{2} tt tb}{\IfBooleanTF{#1} % vertical space 
+	% \vs[value] : \vspace{value pt} (default value : 2pt)
+	% \vs*[value] : \vspace{-value pt} (default value : -2pt)
+	% \vs[value]t: page/column top
+	% \vs[value]b: page/column bottom
+	{\vspace{-#2pt}}
+	{\IfBooleanT{#3}{\null\vspace{-14.5pt}}\vspace{#2pt}\IfBooleanT{#4}{\null}}
+}
+
+\NewDocumentTextCommand{\pin}{s O{18}}{\IfBooleanTF{#1} % paragraph indent
+	% \pin[value] : \parindent value pt (default value : 18pt) , % \pin* : \parindent 0pt
+	{\parindent 0pt}{\parindent #2pt}%
+}
+
+\NewDocumentCommand{\hs}{s o}{\IfBooleanTF{#1} % horizontal space
+	% \hs[value] : \hspace{value pt} (default value : 12.8pt)
+	% \hs*[value] : \null\hspace{value pt} (default value : 12.8pt)
+	{\IfValueTF{#2}{\null\hspace{#2pt}}{\null\hspace{12.8pt}}}
+	{\IfValueTF{#2}{\hspace{#2pt}}{\hspace{12.8pt}}}
+}
+
+%----------------------------------------------------------------------------------------
+%	Various Configurations
+%----------------------------------------------------------------------------------------
+
+\setcounter{page}{1}
+\linespread{1.3}\selectfont
+
+\def\br{\tcbbreak} % new page
+
+\NewDocumentTextCommand{\cbr}{O{0}}{ % new column	
+	\columnbreak
+	\par
+	\null\vspace{-21pt}\vspace{#1pt}
+}
+
+\edef\ecolor{PrussianBlue} % Environment Color
+\edef\ecolback{white} % Environment Background Color
+
+\newcounter{num}
+\newcounter{q}[num]
+
+\RenewDocumentTextCommand{\b}{sm}{\IfBooleanTF{#1} % \b{} : bold ; \b*{} : bold + color 
+	{\textbf{\color{\ecolor} #2}}%
+	{\textbf{#2}}%
+}
+
+\RenewDocumentTextCommand{\c}{sm}{\IfBooleanTF{#1} % \c{} :  color ; \c*{} : color + emphasized 
+	{\emph{\color{\ecolor} #2}}%
+	{{\color{\ecolor} #2}}%
+}	
+
+\NewDocumentTextCommand{\e}{sm}{\IfBooleanTF{#1} % \e{} : emphasized ; \e*{} : emphasized + bold + color
+	{\emph{\b*{#2}}}%
+	{\emph{#2}}%
+}
+
+\NewDocumentTextCommand{\bs}{sm}{\IfBooleanTF{#1} % \bs{} : bold stencil ; \bs*{} : bold stencil + color
+	{\b*{\stencil #2}}%
+	{\b{\stencil #2}}%
+}
+
+\NewDocumentTextCommand{\bl}{sm}{\IfBooleanTF{#1} % \bl{} : bold Lora ; \bl*{} : bold Lora + color
+	{\b*{\lora #2}}%
+	{\b{\lora #2}}%
+}
+
+\def\q{\refstepcounter{q} \raisebox{0pt}{\textcolor{\ecolor}{\scriptsize \ding{111}}}\;}
+
+\RenewDocumentTextCommand{\t}{s ts}{\IfBooleanTF{#1} %triangle: \t:plain; \t*:empty;
+	{\raisebox{-0.5pt}{\c{\scriptsize \faAngleRight}}\;}
+	{\IfBooleanTF{#2}
+		{\raisebox{-0.5pt}{\c{\tiny \faCaretRight}}\;}
+		{\raisebox{-0.5pt}{\c{\scriptsize \faCaretRight}}\;}}}
+
+\NewDocumentTextCommand{\ql}{s}{\IfBooleanTF{#1} % Quotation left	
+	{\b*{\textquotedblleft}\.}%
+	{\textquotedblleft\.}%
+}
+
+\NewDocumentTextCommand{\qr}{s}{\IfBooleanTF{#1} % Quotation right	
+	{\.\b*{\textquotedblright}}%
+	{\.\textquotedblright}%
+}
+
+\newtextcommand{\I}{\bs*{I}\,\t}
+\newtextcommand{\II}{\bs*{II}\,\t}
+\newtextcommand{\III}{\bs*{III}\,\t}
+\newtextcommand{\IV}{\bs*{IV}\,\t}
+\newtextcommand{\V}{\bs*{V}\,\t}
+\newtextcommand{\VI}{\bs*{VI}\,\t}
+\newtextcommand{\VII}{\bs*{VII}\,\t}
+\newtextcommand{\VIII}{\bs*{VIII}\,\t}
+\newtextcommand{\IX}{\bs*{IX}\,\t}
+\newtextcommand{\X}{\bs*{X}\,\t}
+
+\newtextcommand{\1}{\bs*{1}\,\t} 
+\newtextcommand{\2}{\bs*{2}\,\t}
+\newtextcommand{\3}{\bs*{3}\,\t}
+\newtextcommand{\4}{\bs*{4}\,\t}
+\newtextcommand{\5}{\bs*{5}\,\t}
+\newtextcommand{\6}{\bs*{6}\,\t}
+\newtextcommand{\7}{\bs*{7}\,\t}
+\newtextcommand{\8}{\bs*{8}\,\t}
+\newtextcommand{\9}{\bs*{9}\,\t}
+
+\RenewDocumentTextCommand{\i}{s}{\IfBooleanTF{#1}
+	{\hs[0]\bs*{a}\hs[-1]\t\!\!} 
+	{\hs[18]\bs*{a}\hs[-1]\t}
+}
+
+\NewDocumentTextCommand{\ii}{s}{\IfBooleanTF{#1}
+	{\hs[0.1]\bs*{b}\hs[-1.1]\t\!\!} 
+	{\hs[18.1]\bs*{b}\hs[-1.1]\t}
+}
+
+\NewDocumentTextCommand{\iii}{s}{\IfBooleanTF{#1}
+	{\hs[0.58]\bs*{c}\hs[-0.7]\t\!\!} 
+	{\hs[18.58]\bs*{c}\hs[-0.7]\t}
+}
+
+\NewDocumentTextCommand{\iv}{s}{\IfBooleanTF{#1}
+	{\hs[0]\bs*{d}\hs[-1]\t\!\!} 
+	{\hs[18]\bs*{d}\hs[-1]\t}
+}
+
+\RenewDocumentTextCommand{\v}{s}{\IfBooleanTF{#1}
+	{\hs[0.26]\bs*{e}\hs[-0.9]\t\!\!} 
+	{\hs[18.26]\bs*{e}\hs[-0.9]\t}
+}
+
+\NewDocumentTextCommand{\vi}{s}{\IfBooleanTF{#1}
+	{\hs[1.28]\bs*{f}\hs[0.1]\t\!\!} 
+	{\hs[19.28]\bs*{f}\hs[0.1]\t}
+}
+
+\NewDocumentTextCommand{\vii}{s}{\IfBooleanTF{#1}
+	{\hs[0.2]\bs*{g}\hs[-0.9]\t\!\!} 
+	{\hs[18.2]\bs*{g}\hs[-0.9]\t}
+}
+
+\NewDocumentTextCommand{\viii}{s}{\IfBooleanTF{#1}
+	{\hs[0.06]\bs*{h}\hs[-1.3]\t\!\!} 
+	{\hs[18.06]\bs*{h}\hs[-1.3]\t}
+}
+
+\NewDocumentTextCommand{\ix}{s}{\IfBooleanTF{#1}
+	{\hs[1.7]\bs*{i}\hs[0.3]\t\!\!} 
+	{\hs[19.7]\bs*{i}\hs[0.3]\t}
+}
+
+\NewDocumentTextCommand{\x}{s}{\IfBooleanTF{#1}
+	{\hs[2]\bs*{j}\hs[0]\t\!\!} 
+	{\hs[20]\bs*{j}\hs[0]\t}
+}
+
+
+
