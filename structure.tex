@@ -1,0 +1,315 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Exercises Template
+% Version 4.1 (19/12/2026)
+% Edited : 30/12/2026
+%
+% Author: Hassan Amara 
+% assistance: Codex
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+% 1. Page layout and file management
+%----------------------------------------------------------------------------------------
+
+\usepackage{geometry}
+\geometry{
+    paper=a4paper, % Use letterpaper for US Letter.
+    top=1cm,
+    bottom=1.5cm,
+    left=1cm,
+    right=1cm
+}
+\usepackage{fancyhdr} % Page styles and footers.
+\usepackage{import} % Relative paths for modular documents.
+\usepackage{comment} % Include or exclude blocks of content.
+
+%----------------------------------------------------------------------------------------
+% 2. Fonts and languages
+%----------------------------------------------------------------------------------------
+
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setdefaultlanguage{french}
+\setmainfont{Lora}[
+    Path = Lora/,
+    Extension = .ttf,
+    UprightFont = *-Regular,
+    BoldFont = *-Bold,
+    ItalicFont = *-Italic,
+    BoldItalicFont = *-BoldItalic
+]
+\usepackage{fontawesome} % Icons used in display.tex.
+\usepackage{pifont} % Dingbat symbols.
+
+%----------------------------------------------------------------------------------------
+% 3. Colors and graphics
+%----------------------------------------------------------------------------------------
+
+\usepackage[table]{xcolor} % Named colors and table coloring.
+\usepackage{graphicx}
+\graphicspath{ {./figures/} }
+
+%----------------------------------------------------------------------------------------
+% 4. Mathematics
+%----------------------------------------------------------------------------------------
+
+\usepackage[fleqn,tbtags]{mathtools} % Loads amsmath and extends its environments.
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+\setmathfont{NewCMMath-Bold}
+
+\let\divsym\div % Preserve division before physics redefines \div.
+\usepackage{physics}
+\usepackage{mathcommand}
+\usepackage{tensor} % Used by the custom \ten command.
+\usepackage{relsize} % Provides \mathlarger.
+    
+%----------------------------------------------------------------------------------------
+% 5. Tables and lists
+%----------------------------------------------------------------------------------------
+
+\usepackage{array, tabularx}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{R}{>{\raggedright\arraybackslash}X}
+\renewcommand\tabularxcolumn[1]{m{#1}} % Center X cells vertically.
+
+\usepackage{multicol}
+\setlength{\columnsep}{0cm}
+\usepackage{xparse} % Document command and environment definitions.
+\usepackage{enumitem} % List spacing, numbering and continuation.
+
+%----------------------------------------------------------------------------------------
+% 6. TikZ, PGFPlots and tcolorbox
+%----------------------------------------------------------------------------------------
+
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable, raster, skins, xparse, magazine}
+% breakable allows page breaks. raster arranges boxes in rows and columns.
+% skins supplies enhanced styling. xparse supports document-command syntax.
+% magazine supplies box arrays used by the solutions and notes layout.
+
+%----------------------------------------------------------------------------------------
+% 7. Project-specific files
+%----------------------------------------------------------------------------------------
+\input{display.tex}
+\input{math.tex}
+\input{tikz.tex}
+
+%----------------------------------------------------------------------------------------
+%	Header
+%----------------------------------------------------------------------------------------
+
+\fancyhead[L,C,R]{}
+\fancyfoot[L,C,R]{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\newcounter{Serie}
+
+\renewcommand{\author}[1]{\gdef\@author{#1}\gdef\Author{#1}}
+\newcommand{\niveau}[1]{\gdef\@niveau{#1}\gdef\Niveau{#1}}
+\renewcommand{\title}[1]{\gdef\@title{#1}\gdef\Title{#1}}
+\renewcommand{\date}[1]{\gdef\@date{#1}\gdef\Date{#1}}
+\newcommand{\institution}[1]{\gdef\@institution{#1}\gdef\Institution{#1}}
+
+\niveau {2BAC SP}
+\author{Hassan Amara}
+\date{2026 - 2027}
+
+\NewTotalTColorBox{\header}{}{ % [use counter=Serie]
+	enhanced, height=80pt, 
+	top=0pt, bottom=0pt, left=0pt, right=0pt,
+	before skip=0pt, after skip=10pt,
+	boxsep=0pt, boxrule=1.5pt,
+	colframe=\ecolor, colback=white
+	}{%
+	\begin{tcbraster}[ %
+		raster columns=3, raster rows=1, raster equal height,
+		raster equal skip=0pt, blankest,
+		raster force size=false, 
+		raster every box/.style={	%
+		top=0pt, bottom=0pt, left=0pt, right=0pt,			  
+		halign=center
+		}, %
+		raster number 1/.style={ %
+			add to width=-2.5cm, fontupper=\bfseries\llora, colupper=\ecolor, left=0pt, top=1pt
+		}, %
+		raster number 2/.style={ %
+			add to width=5cm, fontupper=\bfseries\llora, colupper=\ecolor, top=22pt
+		}, %
+		raster number 3/.style={ %
+			add to width=-2.5cm, fontupper=\bfseries\llora, colupper=\ecolor, right=15pt, top=23pt 
+		} %
+	]%		
+		\begin{tcolorbox}
+			\includegraphics[width=0.7\linewidth]{logo}
+		%	\MakeUppercase{\Niveau}
+		\end{tcolorbox}
+		%
+		\begin{tcolorbox} 
+			Série d'exercices N° \theSerie \\[6pt]
+			\MakeUppercase{\Title}
+		\end{tcolorbox}
+		%
+		\begin{tcolorbox} 
+		%	\includegraphics[width=0.65\linewidth]{mathlogo}\\[-3pt] 
+			\MakeUppercase{\Niveau} \\[6pt]
+			\MakeUppercase{\Date}
+		\end{tcolorbox}
+		%			
+	\end{tcbraster}	
+} %
+
+%----------------------------------------------------------------------------------------
+%	Footer
+%----------------------------------------------------------------------------------------
+
+\newtcolorbox{foot}{ 
+	enhanced,
+	skin=enhancedlast jigsaw,
+	width=\linewidth, height=25pt, %55pt
+	valign=top, 
+	boxrule=0pt, arc=0pt,outer arc=0pt, boxsep=0pt, 
+	before skip=-15pt, after skip=0.0cm, left skip=0cm, right skip=0cm,
+	top=7pt, bottom=0pt, left=2pt, right=2pt, 
+	colupper=\ecolor,
+	fontupper=\bfseries\lora,
+	interior engine=empty,
+	frame empty,
+	underlay={
+		\draw[draw=\ecolor,line width=2pt] (frame.north west) -- (frame.north east);
+	},
+}
+
+\fancypagestyle{fancy}{ % Page style for the first page
+	\fancyfoot[L]{\begin{foot} \Title \;- \Niveau \hfill \thepage \end{foot}} % 
+}
+
+\pagestyle{fancy}
+
+%----------------------------------------------------------------------------------------
+%	Lists
+%----------------------------------------------------------------------------------------
+
+\newcommand{\lab}[1]{
+	{\bs*{#1}}\,\t  
+}
+
+\setlist{topsep=0pt, % vertical space before and after list
+	partopsep=0pt, % vertical space before and after list
+	labelsep=4pt,
+	parsep=2pt,
+	itemsep=0pt,
+%	listparindent=0pt
+}	
+
+\NewDocumentEnvironment{el}{s O{2} O{18} O{18} O{18}}{ % enumerate list %{s O{5} O{20} O{20}}
+	\setlist[enumerate,1]{leftmargin=#3pt,
+		label=\protect\lab{\arabic{enumi}}
+	}
+	\setlist[enumerate,2]{leftmargin=#4pt,
+		label=\protect\lab{\alph{enumii}}
+	}	
+	\setlist[enumerate,3]{leftmargin=#5pt, % <-- Nouveau : 5e argument pour le 3e niveau
+		label=\protect\lab{\roman{enumiii}} % <-- Utilise \roman pour i, ii, iii, etc.
+	}	
+	\IfBooleanTF{#1} 
+	{\begin{enumerate}[parsep=#2pt, resume*=Series]}
+	{\begin{enumerate}[parsep=#2pt, start=1, series=Series]}	
+}{%
+	\end{enumerate}
+}
+
+%----------------------------------------------------------------------------------------
+%	Exercise
+%----------------------------------------------------------------------------------------
+
+\newcounter{Exercice}
+
+\DeclareTColorBox[use counter=Exercice]{Exercice}{ s o }{
+	breakable, enhanced, extras= enhanced,
+	before skip=0pt, after skip=10pt,
+	left skip=0pt, right skip=0pt,
+	top=10pt,	
+	bottom=10pt, right=15pt, left=15pt, 
+	colframe=\ecolor, colback=white, boxsep=0pt, boxrule=1.5pt,		
+	topsep at break=-15pt,	
+	attach boxed title to top left={
+		xshift=5mm,
+		yshift*=-\tcboxedtitleheight,	
+	%	yshifttext=-8pt
+	},
+	boxed title style={
+		frame code={\fill[tcbcolback]([xshift=-5pt]frame.north west) [rounded corners=2pt]--(frame.south west)--(frame.south east)[sharp corners]--([xshift=5pt]frame.north east)--cycle;},
+	%   rounded corners,
+	%   arc=2pt,
+		size=small,	
+		bottom=2pt,
+		colback=\ecolor,
+		colframe=\ecolor,
+	},
+%	{colback=white, boxrule=1.5pt},
+	coltitle=white, fonttitle=\bfseries, 
+	IfBooleanF={#1}{title=Exercice \thetcbcounter\IfValueT{#2}{\,: #2}},
+}
+
+%----------------------------------------------------------------------------------------
+%	Figure box
+%----------------------------------------------------------------------------------------
+
+\makeatletter
+\newcounter{figures}
+
+\DeclareTotalTColorBox[use counter=figures]{\fig}{s O{0} O{1} tt}{%
+    enhanced,
+    colback=white, colframe=\ecolor, boxrule=1.5pt,
+    hbox, boxsep=0pt, arc=0mm, outer arc=0mm,
+    top=0pt, bottom=0pt, left=0pt, right=0pt,
+    left skip=#2pt,
+    IfBooleanF={#1}{frame empty},
+    IfBooleanT={#4}{
+        attach boxed title to bottom center={yshift=2pt},
+        boxed title style={colback=white, frame empty},
+        coltitle=\ecolor, fonttitle=\bfseries,
+        title=Figure \thetcbcounter
+    },
+}{%
+    % Select the figure by number and pass its width.
+    \figByNumber{\thetcbcounter}{#3}%
+}
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	Dingbat icons
+%----------------------------------------------------------------------------------------
+
+\ExplSyntaxOn
+\DeclareExpandableDocumentCommand{\eval}{m}{\int_eval:n {#1}}
+\ExplSyntaxOff
+
+\newcommand{\num}[1]{\.*
+	{\raisebox{-0.1 em}{\textcolor{black}{\large\ding{\eval{#1+171}}}}}
+}	
+
+%----------------------------------------------------------------------------------------
+%	Multiple-column environments
+%----------------------------------------------------------------------------------------
+
+\NewDocumentEnvironment{cols}{m O{5}}{ % 	
+	\setlength{\columnsep}{#2 pt}
+	\vs[-10]\begin{multicols}{#1}
+}{%
+	\end{multicols}\vs[-10]	
+}	
+
+\NewDocumentEnvironment{col}{O{0.5}}{ % 
+	\begin{minipage}{#1\textwidth}
+}{% 
+	\end{minipage}	
+}	
+

@@ -1,0 +1,489 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Exercises Template
+% Version 4.1 (19/12/2026)
+% Edited : 30/12/2026
+%
+% Author: Hassan Amara 
+% assistance: Codex
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%----------------------------------------------------------------------------------------
+%	Spaces commands 
+%----------------------------------------------------------------------------------------
+
+
+\RenewDocumentCommand{\~}{s}{\IfBooleanTF{#1} % \~ :  \hspace{0.7pt}; \~* :  \hspace{-0.7pt}
+	{\hspace{-1pt}}%
+	{\hspace{1pt}}%
+}
+
+\RenewDocumentCommand{\.}{s}{\IfBooleanTF{#1} % \. :  \hspace{1.4pt}; \.* :  \hspace{-1.4pt}
+	{\tmspace-\thinmuskip{.1112em}}%
+	{\tmspace+\thinmuskip{.1112em}}%
+}
+
+\RenewDocumentCommand{\,}{s}{\IfBooleanTF{#1} % \, :  \hspace{2pt}; \,* or \! :  \hspace{-2pt}
+	{\tmspace-\thinmuskip{.1667em}}%
+	{\tmspace+\thinmuskip{.1667em}}%
+}
+
+\RenewDocumentCommand{\:}{s}{\IfBooleanTF{#1} % \: :  \hspace{2.7pt}; \:* :  \hspace{-2.7pt}
+	{\tmspace-\medmuskip{.2222em}}%
+	{\tmspace+\medmuskip{.2222em}}%
+}
+
+\RenewDocumentCommand{\;}{s}{\IfBooleanTF{#1} % \; :  \hspace{3.4pt}; \;* :  \hspace{-3.4pt}
+	{\tmspace-\thickmuskip{.2777em}}%
+	{\tmspace+\thickmuskip{.2777em}}%
+}
+
+%----------------------------------------------------------------------------------------
+%	Math Styles
+%----------------------------------------------------------------------------------------
+
+\newif\ifMath % temporary boolean
+
+
+\def\mt{\textstyle} % math mode: text style
+\def\md{\displaystyle} % math mode: display style
+\def\ms{\scriptstyle} % math mode: script style
+\def\mn{\mathnormal} % math mode: normal (italic font)
+
+% \text % math mode: text (normal font)
+
+\RenewDocumentCommand{\ss}{m}{\scalebox{.85}{$\ms{#1}$}} % math script script style
+
+\RenewDocumentMathCommand{\mr}{sm}{\IfBooleanTF{#1} % math mode: \mr{}:upright Roman; \mr*{}:boldface; 
+	{\mathbf{#2}} % (\mathbf: upright Roman boldface letters)
+	{\mathrm{#2}}%
+}
+
+\RenewDocumentMathCommand{\c}{m}{ % math mode: \c{}:color
+	\textcolor{\ecolor}{#1}%
+}
+
+% Math bold (remplace \bm)
+\NewDocumentCommand{\mb}{sm}{ % math expression : \mb{} : mathbold ; \mb*{} : mathbold + color ; (text & math modes)
+	\relax\ifmmode\Mathtrue\else\Mathfalse\fi
+	\IfBooleanTF{#1} 
+		{\ifMath\textcolor{\ecolor}{\symbf{#2}}\else$\.* \textcolor{\ecolor}{\symbf{#2}}$\fi}%
+		{\ifMath\symbf{#2}\else$\symbf{#2}$\fi}%
+}
+
+% Math calligraphic (avec gras optionnel et arguments optionnels)
+\NewDocumentCommand{\mc}{s o m o}{%
+  \IfBooleanTF{#1}{%
+    % Version étoilée : gras + couleur
+    \IfValueTF{#2}{%
+      % \mc*[x]{P} → 𝓟(x) en gras + couleur
+      \textcolor{\ecolor}{\symbfcal{#3}}\~\textcolor{\ecolor}{\symbf{(#2)}}%
+    }{%
+      \IfValueTF{#4}{%
+        % \mc{P}[1] → 𝓟₁ en gras + couleur
+        \textcolor{\ecolor}{\symbfcal{#3}}_{\textcolor{\ecolor}{\symbf{#4}}}%
+      }{%
+        % \mc*{P} → 𝓟 en gras + couleur
+        \textcolor{\ecolor}{\symbfcal{#3}}%
+      }%
+    }%
+  }{%
+    % Version normale : calligraphique standard
+    \IfValueTF{#2}{%
+      % \mc[x]{P} → 𝓟(x)
+      \mathcal{#3}\~(#2)%
+    }{%
+      \IfValueTF{#4}{%
+        % \mc{P}[1] → 𝓟₁
+        \mathcal{#3}_{#4}%
+      }{%
+        % \mc{P} → 𝓟
+        \mathcal{#3}%
+      }%
+    }%
+  }%
+}
+
+% Math calligraphic + couleur (sans gras par défaut, gras avec *)
+\NewDocumentCommand{\me}{s o m o}{%
+  \IfBooleanTF{#1}{%
+    % \me*{P} → gras + couleur
+    \IfValueTF{#2}{%
+      \textcolor{\ecolor}{\symbfcal{#3}}\~\textcolor{\ecolor}{\symbf{(#2)}}%
+    }{%
+      \IfValueTF{#4}{%
+        \textcolor{\ecolor}{\symbfcal{#3}}_{\textcolor{\ecolor}{\symbf{#4}}}%
+      }{%
+        \textcolor{\ecolor}{\symbfcal{#3}}%
+      }%
+    }%
+  }{%
+    % \me{P} → calligraphique + couleur (pas gras)
+    \IfValueTF{#2}{%
+      \textcolor{\ecolor}{\mathcal{#3}}\~\textcolor{\ecolor}{(#2)}%
+    }{%
+      \IfValueTF{#4}{%
+        \textcolor{\ecolor}{\mathcal{#3}}_{\textcolor{\ecolor}{#4}}%
+      }{%
+        \textcolor{\ecolor}{\mathcal{#3}}%
+      }%
+    }%
+  }%
+}
+
+\NewDocumentCommand{\ce}{m}{ % text & math modes : \ce{} : mathcal + bold + white
+  \ifmmode
+    \symbfcal{\textcolor{white}{#1}}%
+  \else
+    $\symbfcal{\textcolor{white}{#1}}$%
+  \fi
+}
+
+%----------------------------------------------------------------------------------------
+%	Logic Notation
+%----------------------------------------------------------------------------------------
+
+% \neg : logical not
+
+\newmathcommand{\lo}{\lor} % logical or
+\newmathcommand{\la}{\land} % logical and	
+
+\newmathcommand{\f}{\forall\;} % for all 
+
+\NewDocumentMathCommand{\e}{s t!}{\IfBooleanTF{#1} % \e : there exists ; \e* : there is no ; \e! : there exists one and only one
+	{\nexists\;}
+	{\IfBooleanTF{#2}{\exists\~!\;}{\exists\;}}
+}
+
+\RenewDocumentMathCommand{\i}{s}{\IfBooleanTF{#1} % \i : implies ; \i* : long right arrow
+	{\implies} % or \Longrightarrow
+	{\Rightarrow}
+}
+
+\NewDocumentMathCommand{\ib}{s}{\IfBooleanTF{#1} % \ib : implied by (only if) ; \ib* : long left arrow
+	{\Longleftarrow} 
+	{\Leftarrow}
+}
+
+\NewDocumentMathCommand{\eq}{s}{\IfBooleanTF{#1} % \eq : equivalent to (if and only if) ; \eq* : long left right arrow
+	{\iff}
+	{\Leftrightarrow}
+}
+
+%----------------------------------------------------------------------------------------
+%	Set Notation
+%----------------------------------------------------------------------------------------
+
+\newmathcommand{\0}{\varnothing} % empty set
+
+\NewDocumentMathCommand{\N}{s}{\IfBooleanTF{#1}% \N : set of natural numbers ; \N* 
+	{\mathbb{N}^{\~{*}}}
+	{\mathbb{N}}
+}
+
+\NewDocumentMathCommand{\D}{s}{\IfBooleanTF{#1}% \D : set of decimals ; \D* 
+	{\mathbb{D}^{\~{*}}}
+	{\mathbb{D}}
+}
+
+\NewDocumentMathCommand{\Z}{s}{\IfBooleanTF{#1}% \Z : set of integers ; \Z* 
+	{\mathbb{Z}^{\~{*}}}
+	{\mathbb{Z}}
+}
+
+\NewDocumentMathCommand{\Q}{s}{\IfBooleanTF{#1}% \Q : set of rational numbers ; \Q* 
+	{\mathbb{Q}^{\~{*}}}
+	{\mathbb{Q}}
+}
+
+\NewDocumentMathCommand{\A}{s}{\IfBooleanTF{#1}% \A : set of algebraic numbers ; \A* 
+	{\mathbb{A}^{\~*{*}}}
+	{\mathbb{A}}
+}
+
+\NewDocumentMathCommand{\R}{s t+ t-}{\IfBooleanTF{#1}% \R : set of real numbers ; \R* ; \R+ ; \R- ; \R*+ ; \R*-   
+	{\IfBooleanTF{#2}%
+		{\mathbb{R}^{\~{*}}_{\~{\r*[2]{\ss{+}}}}}%
+		{\IfBooleanTF{#3}%
+			{\mathbb{R}^{\~{*}}_{\~{\r*[2]{\ss{-}}}}}%
+			{\mathbb{R}^{\~{*}}}%
+		}%
+	}  %
+	{\IfBooleanTF{#2}%
+		{\mathbb{R}^{\~{+}}}%
+		{\IfBooleanTF{#3}%
+			{\mathbb{R}^{\~{-}}}%
+			{\mathbb{R}}%
+		}%
+	}  %
+}%
+
+\NewDocumentMathCommand{\C}{s}{\IfBooleanTF{#1}% \C : set of complex numbers ; \C* 
+	{\mathbb{C}^{\~{*}}}
+	{\mathbb{C}}
+}
+
+\let\In\in
+\RenewDocumentMathCommand{\in}{s}{\IfBooleanTF{#1} % \in : member of ; \in* : not member of
+	{\notin} % {\.\scalebox{.85}{$\ms{\In}$}\.}
+	{\In} % {\.\scalebox{.85}{$\In$}\.}
+}
+
+\NewDocumentMathCommand{\ps}{s}{\IfBooleanTF{#1} % \ps : proper subset of  ; \ps* : proper superset of
+	{\supset}%
+	{\subset}%
+}
+
+\NewDocumentMathCommand{\nps}{s}{\IfBooleanTF{#1} % \nps : not a proper subset of  ; \nps* : not a proper superset of
+	{\not\supset}%
+	{\not\subset}%
+}
+
+\NewDocumentMathCommand{\sub}{s}{\IfBooleanTF{#1} % \sub : subset of  ; \sub* : superset of
+	{\supseteq}%
+	{\subseteq}%
+}
+
+\NewDocumentMathCommand{\nsub}{s}{\IfBooleanTF{#1} % nsub : not a subset of  ; nsub* : not a superset of
+	{\nsupseteq}%
+	{\nsubseteq}%
+}
+
+\renewmathcommand{\u}{\cup} % set union
+\renewmathcommand{\a}{\cap} % set intersection
+
+\renewmathcommand{\d}{\smallsetminus} % set difference
+
+%----------------------------------------------------------------------------------------
+%	Binary Operators
+%----------------------------------------------------------------------------------------
+
+\newmathcommand{\x}{\times} % times
+
+% \ne or \neq : is not equal to
+% \pm : plus or minus
+% < : less than
+% > : greater than
+
+\RenewDocumentMathCommand{\l}{s}{\IfBooleanTF{#1} % less than or equal to 
+	{\leq} % \le or \leq
+	{\leqslant}%
+}
+
+% Redéfinition de \div :
+% - \div     → symbole de division ÷ (usage pédagogique)
+% - \div*    → opérateur divergence (physics)
+\let\Div\div
+\RenewDocumentMathCommand{\div}{s}{\IfBooleanTF{#1} % 
+	{\Div} % symbole de divergence (physics)
+	{\divsym} % division (÷)
+}
+
+\NewDocumentMathCommand{\g}{s}{\IfBooleanTF{#1} % greater than or equal to 
+	{\geq} % \ge or \geq
+	{\geqslant}%
+}
+
+\NewDocumentMathCommand{\ap}{s}{\IfBooleanTF{#1} % Approximately 
+	{\approx} % \ge or \geq
+	{\simeq}%
+}
+
+%----------------------------------------------------------------------------------------
+%	Various Configurations
+%----------------------------------------------------------------------------------------
+
+\newcommand\lf{\mathopen{}\left}
+
+\newcommand\rg{\aftergroup\mathclose\aftergroup{\aftergroup}\right}
+
+\NewDocumentCommand{\oi}{m m}{ % open itervalle
+	\lf]\ #1\ ;\ #2\ \rg[
+}
+
+\NewDocumentCommand{\ci}{m m}{ % closed itervalle
+	\lf[\ #1\ ;\ #2\ \rg]
+}
+
+\NewDocumentCommand{\oc}{m m}{ % open closed itervalle
+	\lf]\ #1\ ;\ #2\ \rg]
+}
+
+\NewDocumentCommand{\co}{m m}{ % closed open itervalle
+	\lf[\ #1\ ;\ #2\ \rg[
+}
+
+\RenewDocumentMathCommand{\b}{s}{\IfBooleanTF{#1} % \b : adjusted brackets \b( ) , \b[ ] , \b{ } ; \b* : big brackets % physics package
+	{\qty\big}
+	{\qty}
+}
+
+\NewDocumentMathCommand{\B}{s}{\IfBooleanTF{#1} % \B : Big brackets ; \B* : bigger brackets
+	{\qty\bigg}
+	{\qty\Big}
+}
+
+\NewDocumentMathCommand{\Abs}{s m}{\IfBooleanTF{#1} % \Abs{ } : Big absolute value ; \Abs* : bigger absolute value
+	{\absv\bigg{#2}}
+	{\absv\Big{#2}}
+}
+
+\RenewDocumentCommand{\r}{s O{1} m}{\IfBooleanTF{#1} % \r[1]: raise by 1pt; \r*[1]: script style
+	{\null\raisebox{#2pt}{$\ms{#3}$}}
+	{\null\raisebox{#2pt}{$#3$}}
+}
+
+\NewDocumentMathCommand{\p}{sm}{\IfBooleanTF{#1}% \p{}: parentheses \p*{} verticaly corrected
+	{\left(#2\right)}
+	{(\~#2\~)}
+}
+
+\RenewDocumentMathCommand{\sb}{sm}{\IfBooleanTF{#1}% \sb{}: square brackets (brackets) \sb*{} verticaly corrected
+	{\left[#2\right]}
+	{[\~#2\~]}
+}
+
+\NewDocumentMathCommand{\rb}{sm}{\IfBooleanTF{#1}% \rb{}: round brackets \rb*{} braces (both verticaly corrected)
+	{\left\{#2\right\}}
+	{\left\lgroup#2\right\rgroup} 
+}
+
+\DeclareMathOperator{\PGCD}{PGCD\~}
+
+\DeclareMathOperator{\PPCM}{PPCM\~}
+
+%----------------------------------------------------------------------------------------
+%	Algebraic Operators
+%----------------------------------------------------------------------------------------
+
+\RenewDocumentCommand{\dfrac}{s O{-2} m O{0} m}{% \dfrac customized
+	% Syntax: \dfrac[-2]{numerator}[0]{denominator}: raise numerator by -2pt and denominator by 0pt  (default values)
+	% \dfrac*[-2]{numerator}{denominator}: raise denominator by -1pt
+	\IfBooleanTF{#1}
+	{\genfrac{}{}{}0{\null\raisebox{#2pt}{$#3$}}{\null\raisebox{-1pt}{$#5$}}}%
+	{\genfrac{}{}{}0{\null\raisebox{#2pt}{$#3$}}{\null\raisebox{#4pt}{$#5$}}}%
+	% 0: \displaystyle; 1: \textstyle; 2: \scriptstyle; 3: \scriptscriptstyle
+	%\genfrac{left parenthesis}{right parenthesis}{fraction line thickness}0{numerator}{denominator}
+}
+
+\RenewDocumentMathCommand{\cfrac}{s O{-2} m O{1} m}{% \dfrac customized
+	% Syntax: \cfrac[-2]{numerator}[1]{denominator}: raise numerator by -2pt and denominator by 1pt  (default values)
+	% \cfrac*[-2]{numerator}{denominator}: raise denominator by 2pt
+	\IfBooleanTF{#1}
+	{\genfrac{}{}{}0{\null\raisebox{#2pt}{$#3$}}{\null\raisebox{2pt}{$#5$}}}%
+	{\genfrac{}{}{}0{\null\raisebox{#2pt}{$#3$}}{\null\raisebox{#4pt}{$#5$}}}%
+}
+
+\RenewDocumentMathCommand{\tfrac}{s O{-2} m O{0} m}{% \tfrac customized 
+	% Syntax: \tfrac[-2]{numerator}[0]{denominator}, raise numerator by -2pt and denominator by 0pt (default values)
+	% \tfrac*[-2]{numerator}[0]{denominator}: script style
+	\IfBooleanTF{#1}
+	{\genfrac{}{}{}0{\null\raisebox{-3pt}{$\ms{#3}$}}{\null\raisebox{3pt}{$\ms{#5}$}}}%
+	{\scalebox{0.9}{$\genfrac{}{}{}0{\null\raisebox{#2pt}{$#3$}}{\null\raisebox{#4pt}{$#5$}}$}}%
+}
+
+\let\To\to
+\RenewDocumentMathCommand{\to}{s}{\IfBooleanTF{#1} % \to customized	
+	{\longmapsto}% 
+	{\To}}%
+
+\let\limit\lim
+\RenewDocumentMathCommand{\lim}{s O{n \to + \infty}}{% \lim customized
+	% Syntax: \lim[n \to + \infty] : display mode
+	% \lim*[n \to + \infty] : raisebox{-2pt}
+	\IfBooleanTF{#1}
+	{\md{\limit_{\null\raisebox{-2pt}{$\ms{#2}$}}}\;}% 
+	{\md{\limit_{\null\raisebox{-1pt}{$\ms{#2}$}}}\;}%
+}
+
+\let\Int\int
+\RenewDocumentMathCommand{\int}{s o o}{ \IfBooleanTF{#1} % integral
+	{\mathlarger\Int_{\IfValueT{#2}{\~#2}}^{\IfValueT{#3}{\~#3}}}
+	{\Int}}
+
+\NewDocumentCommand{\ten}{s o o m o o}{ \IfBooleanTF{#1} % tensor
+	{\tensor*[^{\IfValueT{#2}{\r*[0]{#2}}}_{\IfValueT{#3}{\r*[0]{#3}}}]{\.#4\.}{^{\IfValueT{#5}{\r*[0]{#5}}}_{\IfValueT{#6}{\r*[0]{#6}}}}}
+	{\tensor*[^{\IfValueT{#2}{\r*[2]{#2}}}_{\IfValueT{#3}{\r*[-2]{#3}}}]{\.#4\.}{^{\IfValueT{#5}{\r*[2]{#5}}}_{\IfValueT{#6}{\r*[-2]{#6}}}}}
+ }
+
+\RenewDocumentMathCommand{\t}{s m O{2} m}{\IfBooleanTF{#1} %triangle: \t:plain; \t*:empty;
+	{\mr{#2}_{\r*[0]{\mr{#4}}}}
+	{\mr{#2}_{\r*[-#3]{\mr{#4}}}}
+}
+
+\NewDocumentMathCommand{\paral}{}{ % \parallel customized	
+	\./\!/\.}%
+
+%----------------------------------------------------------------------------------------
+%	overline command (conjugate)
+%----------------------------------------------------------------------------------------
+
+\makeatletter
+\newsavebox\boxA
+\newsavebox\boxB
+\newlength\lenA
+
+\NewDocumentCommand{\conj}{O{1} O{1.2} m}{ % \conj[width percent]{symb}[height percent]
+	\sbox{\boxA}{$\m@th#3$} % save box A
+	\setbox\boxB\null % Phantom box
+	\ht\boxB=#2\ht\boxA % set the height of box B to the height of box A
+	\dp\boxB=\dp\boxA % set the dept of box B to the dept of box A
+	\wd\boxB=#1\wd\boxA% Scale phantom (\wd: width)
+	\sbox\boxB{$\m@th\overline{\copy\boxB}$}%  Overlined phantom
+	\setlength\lenA{\the\wd\boxA}%   calc width diff
+	\addtolength\lenA{-\the\wd\boxB}%
+	\ifdim\wd\boxB<\wd\boxA%
+		\rlap{\hskip 0.5\lenA\usebox\boxB}{\usebox\boxA}%
+	\else
+		\hskip -0.5\lenA\rlap{\usebox\boxA}{\hskip 0.5\lenA\usebox\boxB}%
+	\fi%
+}
+	
+\makeatother
+
+%----------------------------------------------------------------------------------------
+%	vectors
+%----------------------------------------------------------------------------------------
+
+\makeatletter
+\newsavebox\boxC
+\newsavebox\boxD
+\newlength\lenC
+
+\NewDocumentCommand{\vect}{O{1} O{1.1} m }{ % \vect[width percent]{symb}[height percent]
+	\sbox{\boxC}{$\m@th#3$} % save box A
+	\setbox\boxD\null % Phantom box
+	\ht\boxD=#2\ht\boxC % set the height of box B to the height of box A
+	\dp\boxD=\dp\boxC % set the dept of box B to the dept of box A
+	\wd\boxD=#1\wd\boxC% Scale phantom (\wd: width)
+	\sbox\boxD{$\m@th\overrightarrow{\copy\boxD}$}%  Overlined phantom
+	\setlength\lenC{\the\wd\boxC}%   calc width diff
+	\addtolength\lenC{-\the\wd\boxD}%
+	\ifdim\wd\boxD<\wd\boxC%
+		\rlap{\hskip 0.5\lenC\usebox\boxD}{\usebox\boxC}%
+	\else
+		\hskip -0.5\lenC\rlap{\usebox\boxC}{\hskip 0.5\lenC\usebox\boxD}%
+	\fi%
+}
+	
+\makeatother
+
+\def\Oij{\~\b*(O\~,\vect{i}\,,\vect{j}\,)}
+\def\Oijk{\~\b*(O\~,\vect{i}\,,\vect{j}\,,\vect{k}\,)} 
+\def\Ouv{\~\b*(O\~,\vect{u}\,,\vect{v}\,)} 
+\def\Oi{\~\b*(O\~,\vect{i}\,)} 
+\def\Oj{\~\b*(O\~,\vect{j}\,)}
+\def\Ok{\~\b*(O\~,\vect{k}\,)}
+
+%----------------------------------------------------------------------------------------
+%	Equations Environment
+%----------------------------------------------------------------------------------------
+
+% --- Réduction automatique de l'espacement autour de \[ ... \] ---
+\let\originalopen\[
+\let\originalclose\]
+\renewcommand{\[}{\vs[-8]\originalopen}
+\renewcommand{\]}{\originalclose\\[-25pt]}
+
+
+
